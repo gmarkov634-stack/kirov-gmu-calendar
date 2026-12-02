@@ -11,6 +11,7 @@ import { expandExplicitDecisionManifest, digestNormalizedEvents } from '../src/e
 import { expandMedicineFacultativeFixture } from '../src/medicine-publication-plan.js';
 import { validateRegistry, validatePackage } from './validate_reviewed_intake.mjs';
 import { correctExactSheet } from './replay_reviewed_intake.mjs';
+import { buildRevisionReviewBundle } from './reviewed_revision_registry.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(root, 'qa/2026-2027-semester-1/intake-2026-11-26');
@@ -107,6 +108,10 @@ export function buildReviewBundle(sourceBytes) {
   same(hash(registryBytes),registrySha,'frozen registry identity changed');
   const reg = parse(registryBytes);
   const matches=reg.sources.filter(e=>e.sourceSha256===sha && e.package);
+  if (matches.length===0) {
+    const revision = buildRevisionReviewBundle(sourceBytes);
+    if (revision !== null) return revision;
+  }
   if (matches.length!==1) throw new SourceNotInReviewIntake('source SHA has no exact reviewed intake package');
   const entry = matches[0];
   same(sourceBytes.length,entry.byteLength);
