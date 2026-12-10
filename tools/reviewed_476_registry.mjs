@@ -8,7 +8,7 @@ import {digestNormalizedEvents} from '../src/explicit-decisions.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const dir=resolve(root,'qa/2026-2027-semester-1/intake-2026-12-10');
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const pin='7af168d2b8fd72004872f43330b6b35df6b3cf24b9682bf2d484be31eae3dd81';
+const pin='b272f0a0b2a614875cda6a5bf491dd318de036e68b55b23d81efac57a1dd8184';
 export function build476ReviewBundle(bytes){
  const raw=readFileSync(resolve(dir,'registry.json'));assert.equal(hash(raw),pin);
  const r=JSON.parse(raw);assert.equal(r.publicationAllowed,false);assert.equal(r.releaseGate,'REVIEW_REQUIRED');
