@@ -13,6 +13,7 @@ import { validateRegistry, validatePackage } from './validate_reviewed_intake.mj
 import { correctExactSheet } from './replay_reviewed_intake.mjs';
 import { buildRevisionReviewBundle } from './reviewed_revision_registry.mjs';
 
+import { build476ReviewBundle } from './reviewed_476_registry.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(root, 'qa/2026-2027-semester-1/intake-2026-11-26');
 const registrySha = '9dfc7c2fb3daf04d01a84ead5319355cd3d4f0854d4c1a25c6cb49e55e4ad385';
@@ -104,6 +105,7 @@ function projectDraft(entry,pkg,get,draft) {
 export function buildReviewBundle(sourceBytes) {
   assert(Buffer.isBuffer(sourceBytes) && sourceBytes.length > 0);
   const sha = hash(sourceBytes);
+  const latest = build476ReviewBundle(sourceBytes); if(latest!==null)return latest;
   const registryBytes = readFileSync(resolve(dir,'registry.json'));
   same(hash(registryBytes),registrySha,'frozen registry identity changed');
   const reg = parse(registryBytes);
